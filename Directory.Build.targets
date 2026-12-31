@@ -1,7 +1,9 @@
 <Project>
-  <!-- The Sonar build explicitly selects Razor's generated imports method.
-       Ordinary builds retain the compatibility shim. Package validation catches
-       accidental omission of the legacy API from release artifacts. -->
+  <!-- Avoid duplicate _Imports.Execute definitions with newer Razor compilers. -->
+  <PropertyGroup Condition="'$(BlazzyUseGeneratedImports)' == ''">
+    <BlazzyUseGeneratedImports Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '9.0.200'))">true</BlazzyUseGeneratedImports>
+  </PropertyGroup>
+
   <ItemGroup Condition="'$(BlazzyUseGeneratedImports)' == 'true' And ('$(MSBuildProjectName)' == 'BlazzyMotion.Core' Or '$(MSBuildProjectName)' == 'BlazzyMotion.Carousel')">
     <Compile Remove="_Imports.razor.cs" />
   </ItemGroup>
